@@ -1575,10 +1575,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#appendix-a" class="md-nav__link">
+  <a href="#the-rest-of-the-picture" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Appendix A: Azure SRE Agent fundamentals
+        The rest of the picture
       
     </span>
   </a>
@@ -1697,10 +1697,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#appendix-a" class="md-nav__link">
+  <a href="#the-rest-of-the-picture" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Appendix A: Azure SRE Agent fundamentals
+        The rest of the picture
       
     </span>
   </a>
@@ -1781,27 +1781,23 @@ that matter all day. You start read-only and earn autonomy.</p>
 </tr>
 </tbody>
 </table>
-<p>Everything else, including on-behalf-of approval, skills vs subagents, the <abbr title="Markdown/text files that ground the agent in Aetherion's own architecture and runbooks.">knowledge base</abbr>,
-and the agent's own telemetry resources, is in
-<a href="#appendix-a">Appendix A: Azure <abbr title="Site Reliability Engineering — running services with software-engineering discipline.">SRE</abbr> Agent fundamentals</a>.
-Read it once when you have a spare minute; you do not need it all before you start.</p>
+<p>Everything else, including skills vs subagents, the <abbr title="Markdown/text files that ground the agent in Aetherion's own architecture and runbooks.">knowledge base</abbr>, and the agent's
+own telemetry resources, is in <a href="#the-rest-of-the-picture">The rest of the picture</a>
+below. Read it once when you have a spare minute; you do not need it all before you
+start.</p>
 <p>Documentation you will return to all day:
 <a href="https://learn.microsoft.com/en-us/azure/sre-agent/overview">Overview</a> ·
 <a href="https://learn.microsoft.com/en-us/azure/sre-agent/permissions">Permissions &amp; run modes</a></p>
 <hr />
-<h2 id="appendix-a">Appendix A: Azure <abbr title="Site Reliability Engineering — running services with software-engineering discipline.">SRE</abbr> Agent fundamentals<a class="headerlink" href="#appendix-a" title="Permanent link">&para;</a></h2>
-<p>Read this once when convenient. The two controls from <em>Azure <abbr title="Site Reliability Engineering — running services with software-engineering discipline.">SRE</abbr> Agent in one
-minute</em> are the core; everything below rounds out the picture.</p>
-<p><strong>Two independent controls.</strong></p>
-<ol>
-<li><strong>Permissions (Azure <abbr title="Role-Based Access Control — Azure's permission model; roles decide what an identity may do.">RBAC</abbr>):</strong> what the agent's identity is <em>allowed</em> to do (for
-   example <abbr title="The built-in Azure role that grants read-only access — see everything, change nothing.">Reader</abbr> vs a narrower write role). Approved writes run as the <strong>agent's</strong>
-   identity, not yours, so the <abbr title="Azure's record of control-plane changes (who changed what, and when).">Activity Log</abbr> attributes them to the agent.</li>
-<li><strong>Run mode:</strong> <em>how</em> it acts. <strong>Review</strong> (proposes, waits for approval) vs
-   <strong>Autonomous</strong> (acts within its permissions and guardrails).</li>
-</ol>
-<p><strong>Other essentials.</strong></p>
+<h2 id="the-rest-of-the-picture">The rest of the picture<a class="headerlink" href="#the-rest-of-the-picture" title="Permanent link">&para;</a></h2>
+<p>Read this once when convenient. The two dials above are the core; everything here
+rounds out the picture.</p>
 <ul>
+<li>Approved writes run as the <strong>agent's</strong> identity, not yours, so the <abbr title="Azure's record of control-plane changes (who changed what, and when).">Activity Log</abbr>
+  attributes them to the agent.</li>
+<li><strong>On-behalf-of (<abbr title="On-behalf-of — the agent performs an action using your credentials after you approve it.">OBO</abbr>)</strong>, where an action runs under your credentials, is <strong>not
+  available in this environment</strong>. That is precisely why scoping the agent's own
+  identity matters.</li>
 <li><strong>Subagents are invoked explicitly</strong>, in natural language, by naming the one you
   want (<em>"delegate this to your <code>aks-triage</code> subagent"</em>). There is no slash-command
   syntax, and asking the agent to <em>act as</em> a specialist does not invoke one, it just

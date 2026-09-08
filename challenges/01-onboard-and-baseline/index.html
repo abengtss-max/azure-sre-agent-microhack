@@ -724,17 +724,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#hints" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Hints
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#reference" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1722,17 +1711,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#hints" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Hints
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#reference" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1766,53 +1744,31 @@
 <h1 id="challenge-1-onboard-the-agent-and-establish-the-baseline">Challenge 1 · Onboard the Agent and Establish the Baseline<a class="headerlink" href="#challenge-1-onboard-the-agent-and-establish-the-baseline" title="Permanent link">&para;</a></h1>
 <div class="admonition abstract">
 <p class="admonition-title">Challenge 01 of 08 · Act I: Foundation</p>
-<p><strong>Run mode:</strong> Review · <strong>Access:</strong> scoped to one resource group</p>
+<p><strong>Run mode:</strong> Review · <strong>Access:</strong> scoped to one resource group · <strong>Time:</strong> ~45 min</p>
 <p><strong>Stage:</strong> <strong>Foundation</strong> → Operations → Engineering → Autonomous → Major Incident</p>
 </div>
-<p><strong>Situation:</strong> You are <strong>Sam Rivera</strong>, and this is your first shift as a reliability
-engineer at Aetherion AirOps — a <abbr title="The most business-critical services whose failure has immediate business impact (e.g. check-in, crew scheduling).">Tier 0</abbr> platform that runs flight operations, crew
-scheduling, check-in and baggage for a global airline. When it degrades, aircraft
-don't move on time.</p>
-<p>You've just taken over the Operations Center and every service tile is green. Beside
-you is <strong>Aria</strong>, the Azure <abbr title="Site Reliability Engineering — running services with software-engineering discipline.">SRE</abbr> Agent — a new teammate on their first shift too, with
-no access to anything yet. Before it can help with real incidents, you need to know
-what <em>healthy</em> looks like, and connect the agent scoped to a single resource group in
-<strong>Review</strong> mode, so it proposes changes and waits for your approval.</p>
-<div class="admonition info">
-<p class="admonition-title">New here?</p>
-<p><a href="../../getting-started/overview/">Meet Aetherion</a> introduces the airline, the
-platform and the people you'll be working with. Two minutes, and the rest of
-the day makes more sense.</p>
-</div>
+<p><strong>Situation:</strong> You are <strong>Sam Rivera</strong>, on your first shift as a reliability engineer
+at Aetherion AirOps. Every service tile is green. Beside you is <strong>Aria</strong>, the Azure
+<abbr title="Site Reliability Engineering — running services with software-engineering discipline.">SRE</abbr> Agent — a new teammate with no access to anything yet.</p>
 <p><strong>Mission:</strong> Connect the <abbr title="Site Reliability Engineering — running services with software-engineering discipline.">SRE</abbr> Agent scoped to your resource group in <abbr title="SRE Agent run mode where it proposes a plan and waits for your approval before any write.">Review mode</abbr>,
 capture a validated operational baseline, and schedule a proactive daily health
 check.</p>
-<p><strong>Why this matters</strong></p>
-<div class="grid cards why-cards">
-<ul>
-<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 17H7v-7h2zm4 0h-2V7h2zm4 0h-2v-4h2zm2 2H5V5h14v14.1M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2"/></svg></span> <strong>Baseline</strong>: Healthy-state reference every later incident is measured against</li>
-<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg></span> <strong>Faster RCA</strong>: Spot anomalies sooner against a known-good benchmark</li>
-<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 17a2 2 0 0 1-2-2c0-1.11.89-2 2-2a2 2 0 0 1 2 2 2 2 0 0 1-2 2m6 3V10H6v10zm0-12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10c0-1.11.89-2 2-2h1V6a5 5 0 0 1 5-5 5 5 0 0 1 5 5v2zm-6-5a3 3 0 0 0-3 3v2h6V6a3 3 0 0 0-3-3"/></svg></span> <strong>Bounded from the start</strong>: Scope the agent to one resource group; in <strong>Review</strong> mode it proposes changes and waits for approval</li>
-<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 11c0 5.55-3.84 10.74-9 12-5.16-1.26-9-6.45-9-12V5l9-4 9 4zm-9 10c3.75-1 7-5.46 7-9.78V6.3l-7-3.12L5 6.3v4.92C5 15.54 8.25 20 12 21m-2-4-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9"/></svg></span> <strong>Proactive ops</strong>: Catch drift before a symptom becomes an outage</li>
-</ul>
-</div>
+<p><em>New here? <a href="../../getting-started/overview/">Meet Aetherion</a> introduces the airline
+and the people you'll be working with — two minutes, and the rest of the day makes
+more sense.</em></p>
 <div class="admonition example">
 <p class="admonition-title">Start this challenge</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">./</span><span class="n">scripts</span><span class="p">/</span><span class="nb">start-challenge</span><span class="p">.</span><span class="n">ps1</span> <span class="n">1</span>   <span class="c"># sets the scene (Challenge 1 injects no fault)</span>
 </code></pre></div>
-<p>For Challenge 1 the script only prints the scenario. No fault is injected, so
-the board stays green.</p>
-<p>If your Operations Center is <strong>not</strong> all-green (for example you ran a later
-challenge on this environment), reset to a clean baseline first:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">./</span><span class="n">scripts</span><span class="p">/</span><span class="nb">reset-environment</span><span class="p">.</span><span class="n">ps1</span>
-</code></pre></div>
-<div class="admonition warning">
-<p class="admonition-title">Baseline on a clean board</p>
+<p>No fault is injected, so the board stays green. If your Operations Center is
+<strong>not</strong> all-green, reset first with <code>./scripts/reset-environment.ps1</code>.</p>
+<details class="warning">
+<summary>Baseline on a clean board</summary>
 <p>A baseline captured while the platform is degraded quietly breaks Challenges
 2 and 3, because every later comparison is measured against it. If the board
 was recently red, reset and let telemetry settle for a few minutes before you
 capture anything.</p>
-</div>
+</details>
 </div>
 <h3 id="tasks">Tasks<a class="headerlink" href="#tasks" title="Permanent link">&para;</a></h3>
 <ol>
@@ -1842,29 +1798,24 @@ Support every finding with telemetry evidence, and make no changes.</p>
 </ul>
 <div class="admonition success">
 <p class="admonition-title">Verify your work</p>
-<p>The check confirms the platform is healthy, then asks you two yes/no questions
-about the agent connection and your baseline. Answer them honestly, because they aren't
-graded from the environment:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">./</span><span class="n">scripts</span><span class="p">/</span><span class="n">check-challenge</span><span class="p">.</span><span class="n">ps1</span> <span class="n">1</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">./</span><span class="n">scripts</span><span class="p">/</span><span class="n">check-challenge</span><span class="p">.</span><span class="n">ps1</span> <span class="n">1</span>
 </code></pre></div>
+<p>Two of the checks are yes/no questions about the agent connection and your
+baseline — answer them honestly, they aren't graded from the environment.</p>
 </div>
-<h3 id="hints">Hints<a class="headerlink" href="#hints" title="Permanent link">&para;</a></h3>
-<details>
-<summary>Hint: orientation &amp; the agent</summary>
-<p>Load the Operations Center first and let it settle. Create the agent in the <strong>same
-resource group</strong> as the platform, keep it at <abbr title="The built-in Azure role that grants read-only access — see everything, change nothing.">Reader</abbr>/Review, and ask it an open
-question about the resource group to confirm scope. A write request should produce
-an approval prompt, not an action.</p>
+<details class="tip">
+<summary>Hints</summary>
+<p><strong>Orientation &amp; the agent.</strong> Load the Operations Center first and let it settle.
+Create the agent in the <strong>same resource group</strong> as the platform, keep it at
+<abbr title="The built-in Azure role that grants read-only access — see everything, change nothing.">Reader</abbr>/Review, and ask it an open question about the resource group to confirm
+scope. A write request should produce an approval prompt, not an action.</p>
+<p><strong>Baseline &amp; proactive.</strong> Ask one specific question about namespace health rather
+than browsing pod-by-pod, and cross-check <abbr title="One running copy (pod) of a service; more replicas share the load.">replica</abbr> counts and latency against the
+tiles and <abbr title="Dashboarding tool used here to visualise AKS and Application Insights metrics.">Grafana</abbr>. Keep the baseline somewhere you can find it again mid-incident,
+and schedule the same read-only check so the agent watches for drift on its own.</p>
 </details>
-<details>
-<summary>Hint: baseline &amp; proactive</summary>
-<p>Ask one specific question about namespace health rather than browsing pod-by-pod,
-and cross-check <abbr title="One running copy (pod) of a service; more replicas share the load.">replica</abbr> counts and latency against the tiles and <abbr title="Dashboarding tool used here to visualise AKS and Application Insights metrics.">Grafana</abbr>. Keep the
-baseline somewhere you can find it again mid-incident, and schedule the same
-read-only check so the agent watches for drift on its own.</p>
-</details>
-<div class="admonition question">
-<p class="admonition-title">Stuck? Step-by-step for each task</p>
+<details class="question">
+<summary>Stuck? Step-by-step for each task</summary>
 <p>Give each task a genuine attempt first and skim the hints above. When you
 want the exact clicks, open the matching task below.</p>
 <details class="note">
@@ -1983,7 +1934,7 @@ summarising several at once.</p>
 <p>That's hard to catch, because the metric beside it is real. "96m against
 a 100m request" reads as a service about to saturate; if the request is
 actually 250m, it's fine. Confirm before you act:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">kubectl</span> <span class="n">get</span> <span class="n">deploy</span> <span class="n">gateway</span> <span class="n">-n</span> <span class="n">aetherion</span> <span class="n">-o</span> <span class="n">jsonpath</span><span class="p">=</span><span class="s1">&#39;{.spec.template.spec.containers[0].resources}&#39;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">kubectl</span> <span class="n">get</span> <span class="n">deploy</span> <span class="n">gateway</span> <span class="n">-n</span> <span class="n">aetherion</span> <span class="n">-o</span> <span class="n">jsonpath</span><span class="p">=</span><span class="s1">'{.spec.template.spec.containers[0].resources}'</span>
 </code></pre></div>
 </div>
 </details>
@@ -2038,7 +1989,7 @@ run?"</em> and waits. Answer it and the task is created normally.</p>
 <p><strong>Verify the thresholds</strong> it uses. On a clean baseline the booking path is
 sub-second, so an alert at "p95 &gt; 3 s" would miss real latency.</p>
 </details>
-</div>
+</details>
 <h3 id="reference">Reference<a class="headerlink" href="#reference" title="Permanent link">&para;</a></h3>
 <ul>
 <li><a href="https://learn.microsoft.com/en-us/azure/sre-agent/create-and-set-up">Create and set up the <abbr title="Site Reliability Engineering — running services with software-engineering discipline.">SRE</abbr> Agent</a></li>

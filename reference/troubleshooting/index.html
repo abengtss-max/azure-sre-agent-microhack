@@ -1754,6 +1754,48 @@ Approve the plan, or promote the fault class to <strong>Autonomous</strong> once
 <p>Run <code>./scripts/reset-environment.ps1</code> to restore a clean, healthy baseline, then
 re-inject only the fault for the current challenge.</p>
 </details>
+<details class="question">
+<summary>The agent is looking at the wrong resource group</summary>
+<p>Provisioning creates a uniquely suffixed <code>rg-aetherion-microhack-&lt;suffix&gt;</code>, and
+re-provisioning leaves the previous one running. If the agent reports resources
+that don't match your board, its <strong>Azure resources</strong> scope is pointed at an older
+environment. Re-open the agent's setup, re-select the resource group the
+provisioner printed, and delete the stale environments with
+<code>./scripts/99-teardown.ps1</code>.</p>
+</details>
+<details class="question">
+<summary>Knowledge files stay stuck and never reach Indexed (Challenge 4)</summary>
+<p>Bulk upload can partially fail without reporting it. Open <strong>Builder → Knowledge
+Sources</strong> and check every file individually reached <strong>Indexed</strong>; re-upload any
+that didn't, one at a time. An un-indexed runbook is invisible to the agent, so
+the advice stays generic and the challenge looks broken when it isn't.</p>
+</details>
+<details class="question">
+<summary>The Sev1 response plan never fires (Challenge 6 → 7)</summary>
+<p>This is the failure that only surfaces once Challenge 7 is already open. Check
+<strong>Incidents → Triggers + response plans</strong>:</p>
+<ul>
+<li><strong>Status</strong> must be <strong>On</strong>, and <strong>Severity</strong> must be exactly <strong>Sev1</strong> — a
+  broader filter fires on everything, a mismatched one catches nothing.</li>
+<li><strong>Azure Monitor</strong> must be connected as an incident platform.</li>
+<li>No leftover <strong>quickstart</strong> plan should be competing with yours.</li>
+</ul>
+<p>Fix it, then re-run <code>./scripts/start-challenge.ps1 7</code>.</p>
+</details>
+<details class="question">
+<summary>GitHub writes fail in Challenge 8</summary>
+<p>The GitHub MCP connector accepts a <strong>PAT only</strong>, and the token you created during
+setup expires quickly by design. Confirm it hasn't expired, and that it is scoped
+to <em>your</em> <code>aetherion-airops-platform</code> copy with <strong>Contents</strong>, <strong>Pull requests</strong>
+and <strong>Issues</strong> set to read and write. A token missing one of those fails at the
+step that needs it, not at connection time.</p>
+</details>
+<details class="question">
+<summary>The agent runs out of tools after adding an MCP server (Challenge 8)</summary>
+<p>Tools are capped at an <strong>80-tool budget</strong> across the agent. A full MCP server can
+consume most of it on its own. Disable the tools you don't need on the connector
+so the agent keeps the Azure and Kubernetes tools the rest of the day depends on.</p>
+</details>
 <h2 id="still-stuck">Still stuck<a class="headerlink" href="#still-stuck" title="Permanent link">&para;</a></h2>
 <p>Re-read the hints in the current challenge and work forward from the evidence in
 the Operations Center, <abbr title="Azure application-performance monitoring — requests, dependencies, exceptions, latency.">Application Insights</abbr>, and <abbr title="Dashboarding tool used here to visualise AKS and Application Insights metrics.">Grafana</abbr>. Reset with

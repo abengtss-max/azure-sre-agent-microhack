@@ -823,17 +823,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#hints" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Hints
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#reference" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1722,17 +1711,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#hints" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Hints
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#reference" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1766,27 +1744,17 @@
 <h1 id="challenge-2-detect-and-investigate-without-touching-production">Challenge 2 · Detect and Investigate Without Touching Production<a class="headerlink" href="#challenge-2-detect-and-investigate-without-touching-production" title="Permanent link">&para;</a></h1>
 <div class="admonition abstract">
 <p class="admonition-title">Challenge 02 of 08 · Act II: Human-Guided Operations</p>
-<p><strong>Run mode:</strong> Review · <strong>Access:</strong> read-only investigation</p>
+<p><strong>Run mode:</strong> Review · <strong>Access:</strong> read-only investigation · <strong>Time:</strong> ~40 min</p>
 <p><strong>Stage:</strong> Foundation → <strong>Operations</strong> → Engineering → Autonomous → Major Incident</p>
 </div>
-<p><strong>Situation:</strong> Passengers are reporting that online check-in has slowed to a crawl.
-Requests that used to be instant now take seconds, and the <strong>booking / check-in</strong>
-tile has gone amber just as traffic climbs toward a departure peak. Is check-in
-buckling under the surge, or did something change? A change on the passenger path
-mid-surge is what turns a slowdown into an outage. This incident stays <strong>open</strong> into
-Challenge 3, here you detect and investigate, you do not fix.</p>
+<p><strong>Situation:</strong> Online check-in has slowed to a crawl. Requests that used to be
+instant now take seconds, and the <strong>booking / check-in</strong> tile has gone amber just as
+traffic climbs toward a departure peak. Is check-in buckling under the surge, or did
+something change? This incident stays <strong>open</strong> into Challenge 3 — here you detect and
+investigate, you do not fix.</p>
 <p><strong>Mission:</strong> Confirm the check-in slowdown from live signals and form a
 hypothesis for the likely cause, backed by at least two independent signals,
 without changing anything in production.</p>
-<p><strong>Why this matters</strong></p>
-<div class="grid cards why-cards">
-<ul>
-<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 22v-2h3v-3h2v3.5c0 .39-.16.74-.46 1.04s-.65.46-1.04.46zM7 22H3.5c-.39 0-.74-.16-1.04-.46S2 20.89 2 20.5V17h2v3h3zM17 2h3.5c.39 0 .74.16 1.04.46s.46.65.46 1.04V7h-2V4h-3zM7 2v2H4v3H2V3.5c0-.39.16-.74.46-1.04S3.11 2 3.5 2zm3.5 4C13 6 15 8 15 10.5c0 .88-.25 1.7-.69 2.4l3.26 3.26-1.41 1.41-3.26-3.26c-.7.44-1.52.69-2.4.69C8 15 6 13 6 10.5S8 6 10.5 6m0 2a2.5 2.5 0 0 0 0 5 2.5 2.5 0 0 0 0-5"/></svg></span> <strong>Confirm the symptom</strong>: tell a real regression apart from load</li>
-<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m16 11.78 4.24-7.33 1.73 1-5.23 9.05-6.51-3.75L5.46 19H22v2H2V3h2v14.54L9.5 8z"/></svg></span> <strong>Correlate signals</strong>: latency against CPU, <abbr title="Running copies (pods) of a service; more replicas share the load.">replicas</abbr> and request load</li>
-<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 11c0 5.55-3.84 10.74-9 12-5.16-1.26-9-6.45-9-12V5l9-4 9 4zm-9 10c3.75-1 7-5.46 7-9.78V6.3l-7-3.12L5 6.3v4.92C5 15.54 8.25 20 12 21m-2-4-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9"/></svg></span> <strong>Zero production risk</strong>: a rigorous read-only investigation</li>
-<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11h3v2h-3zM1 11h3v2H1zM13 1v3h-2V1zM4.92 3.5l2.13 2.14-1.42 1.41L3.5 4.93zm12.03 2.13 2.12-2.13 1.43 1.43-2.13 2.12zM12 6a6 6 0 0 1 6 6c0 2.22-1.21 4.16-3 5.2V19a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-1.8c-1.79-1.04-3-2.98-3-5.2a6 6 0 0 1 6-6m2 15v1a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-1zm-3-3h2v-2.13c1.73-.44 3-2.01 3-3.87a4 4 0 0 0-4-4 4 4 0 0 0-4 4c0 1.86 1.27 3.43 3 3.87z"/></svg></span> <strong>Defensible hypothesis</strong>: the evidence that speeds the approved fix</li>
-</ul>
-</div>
 <div class="admonition example">
 <p class="admonition-title">Start this challenge</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">./</span><span class="n">scripts</span><span class="p">/</span><span class="nb">start-challenge</span><span class="p">.</span><span class="n">ps1</span> <span class="n">2</span>   <span class="c"># open the incident</span>
@@ -1812,13 +1780,13 @@ likely cause, with the evidence behind it. Change nothing.</p>
 The agent's first answer will be broader than you need. Push back on it, and
 notice which follow-up finally moves it forward: that is the skill this challenge
 is really teaching.</p>
-<div class="admonition tip">
-<p class="admonition-title">Optional: feed the agent a HAR trace or screenshot</p>
+<details class="tip">
+<summary>Optional: feed the agent a HAR trace or screenshot</summary>
 <p>If a partner reports the failure from their side, capture a <strong>HAR</strong> (HTTP
 Archive) trace (browser DevTools → Network → <em>Save all as HAR</em>) or a screenshot
 of the failing call and <strong>upload it in the agent chat</strong>. The agent parses HAR and
 image files directly and folds client-side timing into its investigation.</p>
-</div>
+</details>
 <h3 id="success-criteria">Success criteria<a class="headerlink" href="#success-criteria" title="Permanent link">&para;</a></h3>
 <ul>
 <li>You've confirmed the slowdown and can name the affected service and user-facing path.</li>
@@ -1831,26 +1799,19 @@ image files directly and folds client-side timing into its investigation.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">./</span><span class="n">scripts</span><span class="p">/</span><span class="n">check-challenge</span><span class="p">.</span><span class="n">ps1</span> <span class="n">2</span>
 </code></pre></div>
 </div>
-<h3 id="hints">Hints<a class="headerlink" href="#hints" title="Permanent link">&para;</a></h3>
-<details>
-<summary>Hint: confirm and correlate</summary>
-<p>Start from the delta against your baseline. Line up request duration with CPU,
-<abbr title="Running copies (pods) of a service; more replicas share the load.">replicas</abbr> and request load over the same window.</p>
-</details>
-<details>
-<summary>Hint: capacity, or something else?</summary>
-<p>A service starved of CPU is <em>busy</em>. This one isn't. CPU is low, no pod has
-restarted, and every request still succeeds. It is <strong>waiting</strong> on something. Work
-out what <code>booking</code> talks to besides its database, and how long each of those calls
-is taking. Then compare the live workload against what the repository's manifest
-declares; the gap between them is the finding.</p>
+<details class="tip">
+<summary>Hints</summary>
+<p><strong>Confirm and correlate.</strong> Start from the delta against your baseline. Line up
+request duration with CPU, <abbr title="Running copies (pods) of a service; more replicas share the load.">replicas</abbr> and request load over the same window.</p>
+<p><strong>Capacity, or something else?</strong> A service starved of CPU is <em>busy</em>. This one
+isn't. CPU is low, no pod has restarted, and every request still succeeds. It is
+<strong>waiting</strong> on something. Work out what <code>booking</code> talks to besides its database,
+and how long each of those calls is taking. Then compare the live workload against
+what the repository's manifest declares; the gap between them is the finding.</p>
 <p>You're done when you can describe the symptom precisely and defend a hypothesis,
 not when it's fixed.</p>
-</details>
-<details>
-<summary>Hint: how an experienced operator would have scoped it</summary>
-<p>Still going in circles? This is the prompt someone who has worked this failure
-class before would write:</p>
+<p><strong>How an experienced operator would have scoped it.</strong> Still going in circles?
+This is the prompt someone who has worked this failure class before would write:</p>
 <blockquote>
 <p>Analyze the check-in / booking path read-only. Correlate <code>booking</code> request
 duration with CPU, <abbr title="One running copy (pod) of a service; more replicas share the load.">replica</abbr> count, dependency call durations and request load
@@ -1863,8 +1824,8 @@ evidence, and change nothing.</p>
 signals, and the one that does most of the work here, comparing what is <em>running</em>
 against what the repository <em>declares</em>.</p>
 </details>
-<div class="admonition question">
-<p class="admonition-title">Stuck? Step-by-step for each task</p>
+<details class="question">
+<summary>Stuck? Step-by-step for each task</summary>
 <p>Give each task a genuine attempt first and skim the hints above. When you want
 the exact clicks, open the matching task below.</p>
 <details class="note">
@@ -1923,7 +1884,7 @@ subagent and a memory of today. Challenge 8 asks you what that was
 worth, and this is the only chance to capture the <em>before</em> number.</p>
 </div>
 </details>
-</div>
+</details>
 <h3 id="reference">Reference<a class="headerlink" href="#reference" title="Permanent link">&para;</a></h3>
 <ul>
 <li><a href="https://learn.microsoft.com/en-us/azure/sre-agent/deep-investigation">Run a deep investigation</a></li>

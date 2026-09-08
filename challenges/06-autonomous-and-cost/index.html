@@ -1069,17 +1069,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#hints" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Hints
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#reference" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1722,17 +1711,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#hints" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Hints
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#reference" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1766,30 +1744,19 @@
 <h1 id="challenge-6-autonomous-recovery-and-cost-aware-governance">Challenge 6 · Autonomous Recovery and Cost-Aware Governance<a class="headerlink" href="#challenge-6-autonomous-recovery-and-cost-aware-governance" title="Permanent link">&para;</a></h1>
 <div class="admonition abstract">
 <p class="admonition-title">Challenge 06 of 08 · Act IV: Autonomous &amp; Cost</p>
-<p><strong>Run mode:</strong> Autonomous (bounded) · <strong>Governance:</strong> bounded <abbr title="How much of the system an incident (or a fix) can affect — kept as small as possible.">blast radius</abbr>, no per-action approval</p>
+<p><strong>Run mode:</strong> Autonomous (bounded) · <strong>Governance:</strong> bounded <abbr title="How much of the system an incident (or a fix) can affect — kept as small as possible.">blast radius</abbr>, no per-action approval · <strong>Time:</strong> ~50 min</p>
 <p><strong>Stage:</strong> Foundation → Operations → Engineering → <strong>Autonomous</strong> → Major Incident</p>
 </div>
 <p><strong>Situation.</strong> Every write so far has waited for your approval. Now a minor issue
 appears: the <strong>baggage</strong> service returns intermittent errors to a slice of traffic.
-Bags still move, no flight is grounded, and the fix is one you've already seen:
-small <abbr title="How much of the system an incident (or a fix) can affect — kept as small as possible.">blast radius</abbr>, well-understood remedy. That's exactly when it's safe to let the
-agent run <strong>autonomously</strong> while you supervise, then make it sustainable at scale
-and arm it to trigger itself on the next major incident.</p>
-<p><strong>Priya Nair</strong> from FinOps has been watching the agent's consumption climb all day,
-and wants to know what autonomy costs before you make more of it.</p>
+Bags still move, no flight is grounded, and the fix is one you've already seen. That's
+exactly when it's safe to let the agent run <strong>autonomously</strong> while you supervise.
+Meanwhile <strong>Priya Nair</strong> from FinOps wants to know what autonomy costs before you
+make more of it.</p>
 <p><strong>Mission.</strong> Let the agent recover the baggage service autonomously within
 guardrails, design a cost-aware operating model for its Azure Agent Unit (<abbr title="Agent Activity Unit — the consumption/billing unit for Azure SRE Agent usage.">AAU</abbr>)
 usage, and arm a <strong>Sev1</strong> response plan so the next major incident auto-triggers an
 investigation, before you reach Challenge 7.</p>
-<p><strong>Why this matters</strong></p>
-<div class="grid cards why-cards">
-<ul>
-<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.5 15.5c0 .37-.1.7-.28 1-.34-.59-.98-1-1.72-1s-1.38.41-1.72 1c-.17-.3-.28-.63-.28-1 0-1.1.9-2 2-2s2 .9 2 2M23 15v3c0 .55-.45 1-1 1h-1v1c0 1.11-.89 2-2 2H5a2 2 0 0 1-2-2v-1H2c-.55 0-1-.45-1-1v-3c0-.55.45-1 1-1h1c0-3.87 3.13-7 7-7h1V5.73c-.6-.34-1-.99-1-1.73 0-1.1.9-2 2-2s2 .9 2 2c0 .74-.4 1.39-1 1.73V7h1c3.87 0 7 3.13 7 7h1c.55 0 1 .45 1 1m-2 1h-2v-2c0-2.76-2.24-5-5-5h-4c-2.76 0-5 2.24-5 5v2H3v1h2v3h14v-3h2zm-5.5-2.5c-1.1 0-2 .9-2 2 0 .37.11.7.28 1 .34-.59.98-1 1.72-1s1.38.41 1.72 1c.18-.3.28-.63.28-1a2 2 0 0 0-2-2"/></svg></span> <strong>Bounded autonomy</strong>: let the agent fix a small, safe issue end-to-end</li>
-<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 6h18v12H5zm9 3a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3M9 8a2 2 0 0 1-2 2v4a2 2 0 0 1 2 2h10a2 2 0 0 1 2-2v-4a2 2 0 0 1-2-2zm-8 2h2v10h16v2H1z"/></svg></span> <strong>Cost-aware</strong>: see where Azure Agent Units actually go</li>
-<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 13c-1.86 0-3.41 1.28-3.86 3H2v2h2.14c.45 1.72 2 3 3.86 3s3.41-1.28 3.86-3H22v-2H11.86c-.45-1.72-2-3-3.86-3m0 6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2M19.86 6c-.45-1.72-2-3-3.86-3s-3.41 1.28-3.86 3H2v2h10.14c.45 1.72 2 3 3.86 3s3.41-1.28 3.86-3H22V6zM16 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2"/></svg></span> <strong>Right-sized</strong>: cut waste without losing reliability</li>
-<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a2 2 0 0 0-2 2 2 2 0 0 0 0 .29C7.12 5.14 5 7.82 5 11v6l-2 2v1h18v-1l-2-2v-6c0-3.18-2.12-5.86-5-6.71A2 2 0 0 0 14 4a2 2 0 0 0-2-2m0 4a5 5 0 0 1 5 5v7H7v-7a5 5 0 0 1 5-5m9 1v6h2V7zm0 8v2h2v-2zm-11 6a2 2 0 0 0 2 2 2 2 0 0 0 2-2z"/></svg></span> <strong>Armed for Sev1</strong>: auto-trigger the agent on the next major incident</li>
-</ul>
-</div>
 <div class="admonition example">
 <p class="admonition-title">Start this challenge</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">./</span><span class="n">scripts</span><span class="p">/</span><span class="nb">start-challenge</span><span class="p">.</span><span class="n">ps1</span> <span class="n">6</span>   <span class="c"># open the incident</span>
@@ -1803,7 +1770,7 @@ hit the affected slice for the board to average it.</p>
 <li><strong>Decide the bounds, then hand over.</strong> Judge whether this incident is safe to automate, switch to <strong>Autonomous</strong> mode, let the agent fix it end-to-end, then review the action log.</li>
 <li><strong>See where AAUs go.</strong> Inspect the agent's consumption by thread type and purpose.</li>
 <li><strong>Design a cost-aware model.</strong> Name concrete reductions without losing reliability or investigation quality.</li>
-<li><strong>Arm the Sev1 response plan.</strong> Connect Azure Monitor as an incident platform, then bind a <strong>Sev1</strong> plan to the pre-provisioned <code>aetherion-major-incident</code> alert so the next major incident auto-triggers. Do this now, before Challenge 7.</li>
+<li><strong>Arm the Sev1 response plan.</strong> Connect Azure Monitor as an incident platform, then bind a <strong>Sev1</strong> plan to the pre-provisioned <code>aetherion-major-incident</code> alert so the next major incident auto-triggers. <strong>Challenge 7 does not work without this</strong> — do it before you move on.</li>
 </ol>
 <p><img alt="Challenge 6 storyboard: Sam, Priya and Aria review autonomous recovery and cost governance" class="story-panel" loading="lazy" src="../../assets/storyboard/img-challenge-6.webp" /></p>
 <h3 id="suggested-azure-sre-agent-prompt">Suggested Azure <abbr title="Site Reliability Engineering — running services with software-engineering discipline.">SRE</abbr> Agent prompt<a class="headerlink" href="#suggested-azure-sre-agent-prompt" title="Permanent link">&para;</a></h3>
@@ -1821,12 +1788,12 @@ safe to automate.</p>
 <li>A <strong>Sev1 major-incident response plan</strong> is active on the agent (bound to the pre-provisioned <code>aetherion-major-incident</code> alert), ready to auto-trigger the agent when the next major incident fires.</li>
 <li><code>check-challenge.ps1 6</code> passes.</li>
 </ul>
-<div class="admonition warning">
-<p class="admonition-title">Ground truth only</p>
+<details class="warning">
+<summary>Ground truth only</summary>
 <p>Don't invent <abbr title="Agent Activity Unit — the consumption/billing unit for Azure SRE Agent usage.">AAU</abbr> rates, prices, or savings figures. Use only values present in
 the <a href="https://learn.microsoft.com/en-us/azure/sre-agent/pricing-billing">official docs</a>
 or your environment. Don't claim that stopping an agent ends all billing.</p>
-</div>
+</details>
 <div class="admonition success">
 <p class="admonition-title">Verify your work</p>
 <p>Run this when you're done. It grades the real end state, then walks your
@@ -1836,27 +1803,23 @@ Challenge 7 is already open.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">./</span><span class="n">scripts</span><span class="p">/</span><span class="n">check-challenge</span><span class="p">.</span><span class="n">ps1</span> <span class="n">6</span>
 </code></pre></div>
 </div>
-<h3 id="hints">Hints<a class="headerlink" href="#hints" title="Permanent link">&para;</a></h3>
-<details>
-<summary>Hint: make autonomy safe</summary>
-<p>Confirm the symptom first; you can't judge an autonomous recovery without knowing
-what healthy looks like.</p>
+<details class="tip">
+<summary>Hints</summary>
+<p><strong>Make autonomy safe.</strong> Confirm the symptom first; you can't judge an autonomous
+recovery without knowing what healthy looks like.</p>
 <p>What makes this one safe to automate isn't a permission setting. It's the shape of
 the incident: one degraded (not down) service, a remedy you can undo in seconds, and
 a <abbr title="How much of the system an incident (or a fix) can affect — kept as small as possible.">blast radius</abbr> you can describe in a sentence. Decide that <em>before</em> you switch mode,
 then switch to Autonomous and resist helping.</p>
+<p><strong>Cost model and the Sev1 plan.</strong> Optimize what you can measure: look at real
+consumption by thread type and purpose — consolidation, deleting unused pilots,
+model fit, and plan/schedule noise are the biggest levers. Aim for a <em>balanced</em>
+model, not the cheapest. Then wire the <strong>Sev1</strong> response plan now, matching the
+pre-provisioned <code>aetherion-major-incident</code> alert's severity exactly, or you'll be
+wiring it by hand while the board is red in Challenge 7.</p>
 </details>
-<details>
-<summary>Hint: cost model and the Sev1 plan</summary>
-<p>Optimize what you can measure: look at real consumption by thread type and purpose:
-consolidation, deleting unused pilots, model fit, and plan/schedule noise are the
-biggest levers. Aim for a <em>balanced</em> model, not the cheapest. Then wire the <strong>Sev1</strong>
-response plan now, matching the pre-provisioned <code>aetherion-major-incident</code> alert's
-severity exactly, or you'll be wiring it by hand while the board is red in
-Challenge 7.</p>
-</details>
-<div class="admonition question">
-<p class="admonition-title">Stuck? Step-by-step for each task</p>
+<details class="question">
+<summary>Stuck? Step-by-step for each task</summary>
 <p>Give each task a genuine attempt first, and skim the hints above. When you want
 the exact clicks, open the matching task below.</p>
 <details class="note">
@@ -2017,7 +1980,7 @@ split, and your first job there is to audit what it decided to do alone.</p>
 one at a time. Every one of them is a way to end up with a plan that is
 listed, looks correct, and quietly matches nothing.</p>
 </details>
-</div>
+</details>
 <h3 id="reference">Reference<a class="headerlink" href="#reference" title="Permanent link">&para;</a></h3>
 <ul>
 <li><a href="https://learn.microsoft.com/en-us/azure/sre-agent/run-modes">Run modes</a></li>

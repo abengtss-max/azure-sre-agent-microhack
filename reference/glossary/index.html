@@ -1624,10 +1624,6 @@ any underlined acronym to see its meaning in place.</p>
 <td>One running copy (pod) of a service. More <abbr title="Running copies (pods) of a service; more replicas share the load.">replicas</abbr> share the load; the <abbr title="Horizontal Pod Autoscaler — Kubernetes control loop that adds or removes pods as load changes.">HPA</abbr> adjusts the count.</td>
 </tr>
 <tr>
-<td><strong>Connection pool</strong></td>
-<td>A fixed set of reusable database connections. When it is exhausted, new requests queue or fail even though the database itself is healthy.</td>
-</tr>
-<tr>
 <td><strong>Blast radius</strong></td>
 <td>How much of the system an incident, or a fix, can affect. Good remediation keeps it as small as possible.</td>
 </tr>
@@ -1641,11 +1637,11 @@ any underlined acronym to see its meaning in place.</p>
 </tr>
 <tr>
 <td><strong><abbr title="Agent Activity Unit — the consumption/billing unit for Azure SRE Agent usage.">AAU</abbr></strong></td>
-<td>Agent Activity Unit, the consumption unit for <abbr title="Site Reliability Engineering — running services with software-engineering discipline.">SRE</abbr> Agent usage. Managing AAUs keeps the agent cost-effective (Challenge 6).</td>
+<td>Azure Agent Unit, the consumption unit for <abbr title="Site Reliability Engineering — running services with software-engineering discipline.">SRE</abbr> Agent usage. Managing AAUs keeps the agent cost-effective (Challenge 6).</td>
 </tr>
 <tr>
 <td><strong><abbr title="On-behalf-of — the agent performs an action using your credentials after you approve it.">OBO</abbr></strong></td>
-<td>On-behalf-of. The agent performs an action using your approved credentials, making every action attributable and auditable.</td>
+<td>On-behalf-of: an action running under your credentials rather than the agent's. <strong>Not available in this environment</strong> — every action here runs as the agent's own <abbr title="An Azure identity for a workload (here, the agent) so it can authenticate without stored secrets.">managed identity</abbr>, which is why scoping that identity matters.</td>
 </tr>
 <tr>
 <td><strong><abbr title="SRE Agent run mode where it proposes a plan and waits for your approval before any write.">Review mode</abbr></strong></td>

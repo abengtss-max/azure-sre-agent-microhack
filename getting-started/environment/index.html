@@ -1764,7 +1764,16 @@
 <h1 id="set-up-the-environment">Set up the environment<a class="headerlink" href="#set-up-the-environment" title="Permanent link">&para;</a></h1>
 <p>This is the only setup step. One command provisions the entire Aetherion AirOps
 platform on Azure, then hands you straight to Challenge 1.</p>
+<div class="admonition warning">
+<p class="admonition-title">This environment costs money until you delete it</p>
+<p>You are provisioning a real, running estate: <abbr title="Azure Kubernetes Service — the managed Kubernetes cluster that runs the microservices.">AKS</abbr>, API Management, PostgreSQL,
+Managed <abbr title="Dashboarding tool used here to visualise AKS and Application Insights metrics.">Grafana</abbr> and continuous load. It bills for as long as it exists.
+<strong>Run <code>./scripts/99-teardown.ps1</code> when you finish</strong> — that is the single
+biggest cost saver, and re-provisioning later takes one command.</p>
+</div>
 <h2 id="1-install-the-required-tools-windows">1. Install the required tools (Windows)<a class="headerlink" href="#1-install-the-required-tools-windows" title="Permanent link">&para;</a></h2>
+<p>Setup is written for <strong>Windows</strong>. The scripts are PowerShell 7, so macOS and Linux
+need <code>pwsh</code> installed and the <code>winget</code> step replaced with your own package manager.</p>
 <table>
 <thead>
 <tr>
@@ -1929,7 +1938,7 @@ with the top-level <strong><code>repo</code></strong> scope works too.</p>
 <li>This repository cloned locally and opened in VS Code.</li>
 </ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">az</span> <span class="n">login</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">az</span> <span class="n">account</span> <span class="nb">set </span><span class="p">-</span><span class="n">-subscription</span> <span class="s2">&quot;&lt;subscription-id&gt;&quot;</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">az</span> <span class="n">account</span> <span class="nb">set </span><span class="p">-</span><span class="n">-subscription</span> <span class="s2">"&lt;subscription-id&gt;"</span>
 </code></pre></div>
 <h2 id="4-run-one-command">4. Run one command<a class="headerlink" href="#4-run-one-command" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">./</span><span class="n">scripts</span><span class="p">/</span><span class="n">provision-environment</span><span class="p">.</span><span class="n">ps1</span>

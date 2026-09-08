@@ -1721,7 +1721,7 @@ repository root, signed in with <code>az login</code> and the correct subscripti
 <td>Verifies and registers required resource providers (idempotent)</td>
 </tr>
 <tr>
-<td><code>./scripts/01-deploy-infra.ps1 -ResourceGroup &lt;your-rg&gt; -Location eastus</code></td>
+<td><code>./scripts/01-deploy-infra.ps1 -ResourceGroup &lt;your-rg&gt; -Location swedencentral</code></td>
 <td>Provisions infrastructure via Bicep</td>
 </tr>
 <tr>
@@ -1735,6 +1735,10 @@ repository root, signed in with <code>az login</code> and the correct subscripti
 <tr>
 <td><code>./scripts/03b-setup-https.ps1</code></td>
 <td>Configures HTTPS on the gateway (Let's Encrypt)</td>
+</tr>
+<tr>
+<td><code>./scripts/03c-setup-grafana.ps1</code></td>
+<td>Provisions the <abbr title="Dashboarding tool used here to visualise AKS and Application Insights metrics.">Grafana</abbr> dashboards and Azure Monitor data source</td>
 </tr>
 <tr>
 <td><code>./scripts/04-validate.ps1</code></td>
