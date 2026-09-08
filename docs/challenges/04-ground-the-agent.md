@@ -1,32 +1,19 @@
 # Challenge 4 · Give the Agent Aetherion's Operational Knowledge
 
 !!! abstract "Challenge 04 of 08 · Act II: Human-Guided Operations"
-    **Run mode:** Review → approved write · **Governance:** every action approved by you
+    **Run mode:** Review → approved write · **Governance:** every action approved by you · **Time:** ~40 min
 
     **Stage:** Foundation → **Operations** → Engineering → Autonomous → Major Incident
 
-**Situation.** Crew scheduling is failing (the `crew-scheduling` tile is amber and the
-board reports **Service Degradation Detected**) and **Marco Bianchi** on the crew desk
-can't confirm who is legal to fly the evening wave. The services that share
-its database are wobbling too, so "the database is down" is the obvious call, and
-it's wrong. Out of the box the agent gives generic advice, and a generic "restart the
-database" is exactly what Aetherion's runbooks forbid. The fastest path to the right
-answer is to ground the agent in your own knowledge.
+**Situation.** Crew scheduling is failing and **Marco Bianchi** on the crew desk
+can't confirm who is legal to fly the evening wave. The services that share its
+database are wobbling too, so "the database is down" is the obvious call — and it's
+wrong. Out of the box the agent gives generic advice, and a generic "restart the
+database" is exactly what Aetherion's runbooks forbid.
 
 **Mission.** Ground the SRE Agent in Aetherion's architecture and runbooks so it
 recommends the sanctioned fix, then recover `crew-scheduling` with that
 non-destructive remediation and verify service is restored.
-
-**Why this matters**
-
-<div class="grid cards why-cards" markdown>
-
-- :material-book-open-variant: **Ground the agent**: load Aetherion's runbooks and architecture
-- :material-target: **Origin, not symptom**: a shared dependency spreads pain far beyond the culprit
-- :material-shield-alert-outline: **Respect guardrails**: repair the query path, never delete the database
-- :material-account-clock-outline: **Legal to fly**: restore crew scheduling before the evening wave
-
-</div>
 
 !!! example "Start this challenge"
 
@@ -75,33 +62,28 @@ it has. Task 2 gives it Aetherion's own operating rules and asks again.
     ./scripts/check-challenge.ps1 4
     ```
 
-### Hints
+??? tip "Hints"
 
-<details markdown="1"><summary>Hint: how wide is the blast radius?</summary>
+    **How wide is the blast radius?** More than one service is unhappy, but they are
+    not equally unhappy, and they have something in common. Ask what they share, then
+    ask which of them is *using* that shared thing hardest. The one generating the
+    load is the origin; the rest are collateral.
 
-More than one service is unhappy, but they are not equally unhappy, and they have
-something in common. Ask what they share, then ask which of them is *using* that
-shared thing hardest. The one generating the load is the origin; the rest are
-collateral.
+    Don't judge the neighbours on a single glance. They spike rather than sit
+    uniformly slow, so one reading tells you very little — compare a few, against the
+    baseline you took in Challenge 1.
 
-Don't judge the neighbours on a single glance. They spike rather than sit
-uniformly slow, so one reading tells you very little — compare a few, against the
-baseline you took in Challenge 1.
+    A database that is busy is not the same as a database that is broken.
 
-A database that is busy is not the same as a database that is broken.
-</details>
+    **Let the runbooks answer.** Load the `knowledge/` Markdown files from your **lab
+    clone** (the application repo doesn't carry them), then re-ask and watch the advice
+    turn Aetherion-specific.
 
-<details markdown="1"><summary>Hint: let the runbooks answer</summary>
+    Before you reach for a remedy, work out **which layer is saturated**. If the pods
+    are comfortable and the database is not, adding pods or connections just sends more
+    work to the part that is already at its limit.
 
-Load the `knowledge/` Markdown files from your **lab clone** (the application repo
-doesn't carry them), then re-ask and watch the advice turn Aetherion-specific.
-
-Before you reach for a remedy, work out **which layer is saturated**. If the pods
-are comfortable and the database is not, adding pods or connections just sends more
-work to the part that is already at its limit.
-</details>
-
-!!! question "Stuck? Step-by-step for each task"
+??? question "Stuck? Step-by-step for each task"
     Give each task a genuine attempt first, and skim the hints above. When you want
     the exact clicks, open the matching task below.
 

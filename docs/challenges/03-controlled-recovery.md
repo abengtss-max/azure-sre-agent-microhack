@@ -3,29 +3,19 @@
 !!! abstract "Challenge 03 of 08 · Act II: Human-Guided Operations"
     **Run mode:** Review → approved write · **Governance:** every action approved by you
 
+    **Time:** ~55 min — Part A ~25 min, Part B ~30 min
+
     **Stage:** Foundation → **Operations** → Engineering → Autonomous → Major Incident
 
 **Situation.** Two things hit in quick succession. Your check-in hypothesis is solid
 and **Elena Vasquez**, Aetherion's operations director, wants it fixed **safely**,
-with a human in the loop. Then the live
-**flight board** goes dark for every station and `flight-ops` drops straight to red,
-the hallmark of a bad change. The flight board is the picture the whole center flies
-by, so this is a **P1**: restore first, then correlate the change to prevent
-recurrence.
+with a human in the loop. Then the live **flight board** goes dark for every station
+and `flight-ops` drops straight to red — the hallmark of a bad change. This is a
+**P1**: restore first, then correlate the change to prevent recurrence.
 
 **Mission.** Recover check-in with the least-disruptive action under human approval,
 then restore the flight board by correlating the outage with a recent change and
 applying a reversible rollback, and verifying both from telemetry.
-**Why this matters**
-
-<div class="grid cards why-cards" markdown>
-
-- :material-account-check-outline: **Human-in-the-loop**: approve the least-disruptive write
-- :material-backup-restore: **Reversible recovery**: roll back to the last good state
-- :material-source-branch: **Change correlation**: line the outage up with a deploy or commit
-- :material-check-decagram-outline: **Verified from telemetry**: prove recovery, don't assume it
-
-</div>
 
 !!! example "Start this challenge"
 
@@ -75,46 +65,39 @@ name the permission each action needs before you let it near production.
     ./scripts/check-challenge.ps1 3
     ```
 
-### Hints
+??? tip "Hints"
 
-<details markdown="1"><summary>Hint: recover check-in safely</summary>
+    **Recover check-in safely.** Ask the agent for a remediation *plan* before any
+    action. The plan names the permission the write needs, and it is what you are
+    approving.
 
-Ask the agent for a remediation *plan* before any action. The plan names the
-permission the write needs, and it is what you are approving.
+    The safe fix puts back exactly what the last change took away, rather than a value
+    someone picks now. It shouldn't need to restart the cache, touch the database, or
+    go near the nodes.
 
-The safe fix puts back exactly what the last change took away, rather than a value
-someone picks now. It shouldn't need to restart the cache, touch the database, or
-go near the nodes.
-</details>
+    **How an experienced operator would have scoped it.** If the agent is wandering,
+    this is how someone who has done this before would ask:
 
-<details markdown="1"><summary>Hint: how an experienced operator would have scoped it</summary>
+    > Turn my check-in hypothesis into a concrete remediation plan for the `booking`
+    > service. Restore it to exactly what the repository's manifest declares rather
+    > than to a value you choose, and tell me exactly what permission the action
+    > needs. Then, for `flight-ops`, correlate the outage time with deployment and
+    > rollout history, including the recorded change cause, and propose the
+    > least-disruptive **reversible** rollback.
 
-If the agent is wandering, this is how someone who has done this before would
-ask:
+    Note what it refuses to leave open: *restore to what the repository declares, not
+    a value you choose*. Compensating around a bad change looks like a fix and isn't.
 
-> Turn my check-in hypothesis into a concrete remediation plan for the `booking`
-> service. Restore it to exactly what the repository's manifest declares rather
-> than to a value you choose, and tell me exactly what permission the action
-> needs. Then, for `flight-ops`, correlate the outage time with deployment and
-> rollout history, including the recorded change cause, and propose the
-> least-disruptive **reversible** rollback.
+    **Restore the flight board.** Confirm how `flight-ops` is failing in AKS first,
+    then line up the moment the tile went red with deployment and rollout history.
+    Closeness in time is your strongest lead, and returning to the last good state is
+    usually the fix.
 
-Note what it refuses to leave open: *restore to what the repository declares, not
-a value you choose*. Compensating around a bad change looks like a fix and isn't.
-</details>
+    Not every change arrives through git. This one was applied straight to the cluster,
+    so the rollout history *is* the change record, which is exactly why teams insist
+    changes go through a pipeline that leaves one.
 
-<details markdown="1"><summary>Hint: restore the flight board</summary>
-
-Confirm how `flight-ops` is failing in AKS first, then line up the moment the tile
-went red with deployment and rollout history. Closeness in time is your strongest
-lead, and returning to the last good state is usually the fix.
-
-Not every change arrives through git. This one was applied straight to the cluster,
-so the rollout history *is* the change record, which is exactly why teams insist
-changes go through a pipeline that leaves one.
-</details>
-
-!!! question "Stuck? Step-by-step for each task"
+??? question "Stuck? Step-by-step for each task"
     Give each task a genuine attempt first, and skim the hints above. When you want
     the exact clicks, open the matching task below.
 

@@ -1,35 +1,21 @@
 # Challenge 6 · Autonomous Recovery and Cost-Aware Governance
 
 !!! abstract "Challenge 06 of 08 · Act IV: Autonomous & Cost"
-    **Run mode:** Autonomous (bounded) · **Governance:** bounded blast radius, no per-action approval
+    **Run mode:** Autonomous (bounded) · **Governance:** bounded blast radius, no per-action approval · **Time:** ~50 min
 
     **Stage:** Foundation → Operations → Engineering → **Autonomous** → Major Incident
 
 **Situation.** Every write so far has waited for your approval. Now a minor issue
 appears: the **baggage** service returns intermittent errors to a slice of traffic.
-Bags still move, no flight is grounded, and the fix is one you've already seen:
-small blast radius, well-understood remedy. That's exactly when it's safe to let the
-agent run **autonomously** while you supervise, then make it sustainable at scale
-and arm it to trigger itself on the next major incident.
-
-**Priya Nair** from FinOps has been watching the agent's consumption climb all day,
-and wants to know what autonomy costs before you make more of it.
+Bags still move, no flight is grounded, and the fix is one you've already seen. That's
+exactly when it's safe to let the agent run **autonomously** while you supervise.
+Meanwhile **Priya Nair** from FinOps wants to know what autonomy costs before you
+make more of it.
 
 **Mission.** Let the agent recover the baggage service autonomously within
 guardrails, design a cost-aware operating model for its Azure Agent Unit (AAU)
 usage, and arm a **Sev1** response plan so the next major incident auto-triggers an
 investigation, before you reach Challenge 7.
-
-**Why this matters**
-
-<div class="grid cards why-cards" markdown>
-
-- :material-robot-happy-outline: **Bounded autonomy**: let the agent fix a small, safe issue end-to-end
-- :material-cash-multiple: **Cost-aware**: see where Azure Agent Units actually go
-- :material-tune-variant: **Right-sized**: cut waste without losing reliability
-- :material-bell-alert-outline: **Armed for Sev1**: auto-trigger the agent on the next major incident
-
-</div>
 
 !!! example "Start this challenge"
 
@@ -46,7 +32,7 @@ investigation, before you reach Challenge 7.
 2. **Decide the bounds, then hand over.** Judge whether this incident is safe to automate, switch to **Autonomous** mode, let the agent fix it end-to-end, then review the action log.
 3. **See where AAUs go.** Inspect the agent's consumption by thread type and purpose.
 4. **Design a cost-aware model.** Name concrete reductions without losing reliability or investigation quality.
-5. **Arm the Sev1 response plan.** Connect Azure Monitor as an incident platform, then bind a **Sev1** plan to the pre-provisioned `aetherion-major-incident` alert so the next major incident auto-triggers. Do this now, before Challenge 7.
+5. **Arm the Sev1 response plan.** Connect Azure Monitor as an incident platform, then bind a **Sev1** plan to the pre-provisioned `aetherion-major-incident` alert so the next major incident auto-triggers. **Challenge 7 does not work without this** — do it before you move on.
 
 ![Challenge 6 storyboard: Sam, Priya and Aria review autonomous recovery and cost governance](../assets/storyboard/img-challenge-6.webp){ .story-panel loading=lazy }
 
@@ -65,7 +51,7 @@ investigation, before you reach Challenge 7.
 - A **Sev1 major-incident response plan** is active on the agent (bound to the pre-provisioned `aetherion-major-incident` alert), ready to auto-trigger the agent when the next major incident fires.
 - `check-challenge.ps1 6` passes.
 
-!!! warning "Ground truth only"
+??? warning "Ground truth only"
     Don't invent AAU rates, prices, or savings figures. Use only values present in
     the [official docs](https://learn.microsoft.com/en-us/azure/sre-agent/pricing-billing)
     or your environment. Don't claim that stopping an agent ends all billing.
@@ -81,30 +67,24 @@ investigation, before you reach Challenge 7.
     ./scripts/check-challenge.ps1 6
     ```
 
-### Hints
+??? tip "Hints"
 
-<details markdown="1"><summary>Hint: make autonomy safe</summary>
+    **Make autonomy safe.** Confirm the symptom first; you can't judge an autonomous
+    recovery without knowing what healthy looks like.
 
-Confirm the symptom first; you can't judge an autonomous recovery without knowing
-what healthy looks like.
+    What makes this one safe to automate isn't a permission setting. It's the shape of
+    the incident: one degraded (not down) service, a remedy you can undo in seconds, and
+    a blast radius you can describe in a sentence. Decide that *before* you switch mode,
+    then switch to Autonomous and resist helping.
 
-What makes this one safe to automate isn't a permission setting. It's the shape of
-the incident: one degraded (not down) service, a remedy you can undo in seconds, and
-a blast radius you can describe in a sentence. Decide that *before* you switch mode,
-then switch to Autonomous and resist helping.
-</details>
+    **Cost model and the Sev1 plan.** Optimize what you can measure: look at real
+    consumption by thread type and purpose — consolidation, deleting unused pilots,
+    model fit, and plan/schedule noise are the biggest levers. Aim for a *balanced*
+    model, not the cheapest. Then wire the **Sev1** response plan now, matching the
+    pre-provisioned `aetherion-major-incident` alert's severity exactly, or you'll be
+    wiring it by hand while the board is red in Challenge 7.
 
-<details markdown="1"><summary>Hint: cost model and the Sev1 plan</summary>
-
-Optimize what you can measure: look at real consumption by thread type and purpose:
-consolidation, deleting unused pilots, model fit, and plan/schedule noise are the
-biggest levers. Aim for a *balanced* model, not the cheapest. Then wire the **Sev1**
-response plan now, matching the pre-provisioned `aetherion-major-incident` alert's
-severity exactly, or you'll be wiring it by hand while the board is red in
-Challenge 7.
-</details>
-
-!!! question "Stuck? Step-by-step for each task"
+??? question "Stuck? Step-by-step for each task"
     Give each task a genuine attempt first, and skim the hints above. When you want
     the exact clicks, open the matching task below.
 

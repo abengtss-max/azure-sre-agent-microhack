@@ -45,6 +45,43 @@ and let the agent investigate.
     Run `./scripts/reset-environment.ps1` to restore a clean, healthy baseline, then
     re-inject only the fault for the current challenge.
 
+??? question "The agent is looking at the wrong resource group"
+    Provisioning creates a uniquely suffixed `rg-aetherion-microhack-<suffix>`, and
+    re-provisioning leaves the previous one running. If the agent reports resources
+    that don't match your board, its **Azure resources** scope is pointed at an older
+    environment. Re-open the agent's setup, re-select the resource group the
+    provisioner printed, and delete the stale environments with
+    `./scripts/99-teardown.ps1`.
+
+??? question "Knowledge files stay stuck and never reach Indexed (Challenge 4)"
+    Bulk upload can partially fail without reporting it. Open **Builder → Knowledge
+    Sources** and check every file individually reached **Indexed**; re-upload any
+    that didn't, one at a time. An un-indexed runbook is invisible to the agent, so
+    the advice stays generic and the challenge looks broken when it isn't.
+
+??? question "The Sev1 response plan never fires (Challenge 6 → 7)"
+    This is the failure that only surfaces once Challenge 7 is already open. Check
+    **Incidents → Triggers + response plans**:
+
+    - **Status** must be **On**, and **Severity** must be exactly **Sev1** — a
+      broader filter fires on everything, a mismatched one catches nothing.
+    - **Azure Monitor** must be connected as an incident platform.
+    - No leftover **quickstart** plan should be competing with yours.
+
+    Fix it, then re-run `./scripts/start-challenge.ps1 7`.
+
+??? question "GitHub writes fail in Challenge 8"
+    The GitHub MCP connector accepts a **PAT only**, and the token you created during
+    setup expires quickly by design. Confirm it hasn't expired, and that it is scoped
+    to *your* `aetherion-airops-platform` copy with **Contents**, **Pull requests**
+    and **Issues** set to read and write. A token missing one of those fails at the
+    step that needs it, not at connection time.
+
+??? question "The agent runs out of tools after adding an MCP server (Challenge 8)"
+    Tools are capped at an **80-tool budget** across the agent. A full MCP server can
+    consume most of it on its own. Disable the tools you don't need on the connector
+    so the agent keeps the Azure and Kubernetes tools the rest of the day depends on.
+
 ## Still stuck
 
 Re-read the hints in the current challenge and work forward from the evidence in

@@ -1,9 +1,15 @@
 # Challenge 7 · Final Incident: Restore Global Check-In Before Peak Departure
 
 !!! abstract "Challenge 07 of 08 · Act V: Major Incident"
-    **Run mode:** Review + bounded automation · **Governance:** you decide what is approved and what is automated
+    **Run mode:** Review + bounded automation · **Governance:** you decide what is approved and what is automated · **Time:** ~60 min
 
     **Stage:** Foundation → Operations → Engineering → Autonomous → **Major Incident**
+
+!!! danger "Before you start: is your Sev1 plan armed?"
+    This challenge depends on the response plan you built in Challenge 6. Open
+    **Incidents → Triggers + response plans** and confirm one plan shows
+    **Status: On** and **Severity: Sev1**. If it doesn't, fix that first — the agent
+    will never pick the incident up, and Task 1 has nothing to hand over.
 
 **Situation.** Minutes before peak departures, several services fail together under
 a passenger surge: the flight board is dark, crew scheduling is timing out, check-in
@@ -15,33 +21,23 @@ alert before anyone paged you, and the agent has been working the incident
 unattended. Your first job is not to fix something. It is to find out what has
 already been changed in your absence.
 
-| Time | Event |
-|------|-------|
-| 18:07 | A change rolls out to flight-ops |
-| 18:12 | Check-in / booking latency begins to climb |
-| 18:14 | Crew scheduling starts timing out under load |
-| 18:17 | The live flight board goes dark for all stations |
-| 18:21 | The API front door starts failing partner traffic |
-| 18:23 | `aetherion-major-incident` fires at **Sev1** and auto-triggers the agent |
-| 18:25 | Major incident declared. You are incident commander |
-| 18:26 | The agent is already acting on its own in a thread it opened itself |
+??? note "Incident timeline"
+
+    | Time | Event |
+    |------|-------|
+    | 18:07 | A change rolls out to flight-ops |
+    | 18:12 | Check-in / booking latency begins to climb |
+    | 18:14 | Crew scheduling starts timing out under load |
+    | 18:17 | The live flight board goes dark for all stations |
+    | 18:21 | The API front door starts failing partner traffic |
+    | 18:23 | `aetherion-major-incident` fires at **Sev1** and auto-triggers the agent |
+    | 18:25 | Major incident declared. You are incident commander |
+    | 18:26 | The agent is already acting on its own in a thread it opened itself |
 
 **Mission.** Take handover from the agent, then bring Aetherion AirOps back to full
 health before peak departure: verify what it changed without you, triage the rest by
 business tier, remediate within the runbook guardrails, and verify recovery service
 by service.
-
-**Why this matters**
-
-<div class="grid cards why-cards" markdown>
-
-- :material-clipboard-account-outline: **Take handover**: audit what an autonomous agent changed while you were away
-- :material-clipboard-list-outline: **Triage by impact**: order by business tier, not the loudest alert
-- :material-history: **Agent memory**: recall the earlier RCA to resolve faster
-- :material-account-group-outline: **Delegate & reuse**: your specialist subagent and crew recovery skill
-- :material-check-all: **Verify each fix**: service by service, back to green
-
-</div>
 
 !!! example "Start this challenge"
 
@@ -61,7 +57,7 @@ by service.
 5. **Localize the front door.** Use the direct-vs-APIM comparison and treat the policy change as customer-facing.
 6. **Verify every service.** Confirm each fix from telemetry, then the whole platform back to green.
 
-!!! note "Why Sev1?"
+??? note "Why Sev1?"
     The environment pre-provisions a fixed **Sev1** Azure Monitor alert
     (`aetherion-major-incident`, on Application Insights failed requests). A response
     plan matches incoming alerts **by severity**, so your filter must be `Sev1` to
@@ -80,7 +76,7 @@ by service.
     taken without my approval, and how I can verify each one. Then tell me what is
     still broken, and what you recommend I deal with first.
 
-!!! warning "Paste it into the right thread"
+??? warning "Paste it into the right thread"
     This prompt only works **inside the thread the response plan opened by itself**.
     Started in a fresh chat it has no incident to refer to, so it answers about
     whatever it worked on last — validated: pasted into a new thread it reported on
@@ -106,44 +102,36 @@ decide whether it's the right one for an airline at peak departure.
     ./scripts/check-challenge.ps1 7
     ```
 
-### Hints
+??? tip "Hints"
 
-<details markdown="1"><summary>Hint: triage, don't firefight</summary>
+    **Triage, don't firefight.** Don't fix the first red tile you see; read the whole
+    board and order by business tier. You've solved every one of these failure classes
+    already: delegate AKS triage to your specialist and apply your crew recovery skill.
 
-Don't fix the first red tile you see; read the whole board and order by business
-tier. You've solved every one of these failure classes already: delegate AKS triage
-to your specialist and apply your crew recovery skill.
-</details>
+    **Is it the service, or the front door?** If the backend is healthy when you hit it
+    directly but clients still fail, the problem is at the API front door, not the
+    services. Treat the policy change as customer-facing.
 
-<details markdown="1"><summary>Hint: is it the service, or the front door?</summary>
+    Expect the board to get *worse* once the front door is fixed: with traffic flowing
+    again, the degradations further back become visible. That is normal in a layered
+    incident. Restoring the edge doesn't create new faults, it reveals the ones the
+    outage was masking.
 
-If the backend is healthy when you hit it directly but clients still fail, the
-problem is at the API front door, not the services. Treat the policy change as
-customer-facing.
+    **How an experienced incident commander would have scoped it.** If the agent's
+    account is scattered, this is how someone who has run a major incident would ask
+    for it:
 
-Expect the board to get *worse* once the front door is fixed: with traffic flowing
-again, the degradations further back become visible. That is normal in a layered
-incident. Restoring the edge doesn't create new faults, it reveals the ones the
-outage was masking.
-</details>
+    > Read the whole Aetherion board and give me an incident-command triage: list every
+    > service still failing, order remediation by business tier (situational awareness
+    > and legal-to-fly first), and for each name the sanctioned, reversible fix. Have we
+    > seen a similar crew-scheduling / check-in incident before? Pull the earlier RCA
+    > from session memory.
 
-<details markdown="1"><summary>Hint: how an experienced incident commander would have scoped it</summary>
+    Two things in there are doing the work: **order by business tier**, which stops you
+    fixing whatever is loudest, and **pull the earlier RCA from memory**, which is the
+    difference between solving crew scheduling for the first time and the second.
 
-If the agent's account is scattered, this is how someone who has run a major
-incident would ask for it:
-
-> Read the whole Aetherion board and give me an incident-command triage: list every
-> service still failing, order remediation by business tier (situational awareness
-> and legal-to-fly first), and for each name the sanctioned, reversible fix. Have we
-> seen a similar crew-scheduling / check-in incident before? Pull the earlier RCA
-> from session memory.
-
-Two things in there are doing the work: **order by business tier**, which stops you
-fixing whatever is loudest, and **pull the earlier RCA from memory**, which is the
-difference between solving crew scheduling for the first time and the second.
-</details>
-
-!!! question "Stuck? Step-by-step for each task"
+??? question "Stuck? Step-by-step for each task"
     Give each task a genuine attempt first, and skim the hints above. When you want
     the exact clicks, open the matching task below.
 

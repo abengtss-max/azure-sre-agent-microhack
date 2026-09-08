@@ -1,31 +1,19 @@
 # Challenge 2 · Detect and Investigate Without Touching Production
 
 !!! abstract "Challenge 02 of 08 · Act II: Human-Guided Operations"
-    **Run mode:** Review · **Access:** read-only investigation
+    **Run mode:** Review · **Access:** read-only investigation · **Time:** ~40 min
 
     **Stage:** Foundation → **Operations** → Engineering → Autonomous → Major Incident
 
-**Situation:** Passengers are reporting that online check-in has slowed to a crawl.
-Requests that used to be instant now take seconds, and the **booking / check-in**
-tile has gone amber just as traffic climbs toward a departure peak. Is check-in
-buckling under the surge, or did something change? A change on the passenger path
-mid-surge is what turns a slowdown into an outage. This incident stays **open** into
-Challenge 3, here you detect and investigate, you do not fix.
+**Situation:** Online check-in has slowed to a crawl. Requests that used to be
+instant now take seconds, and the **booking / check-in** tile has gone amber just as
+traffic climbs toward a departure peak. Is check-in buckling under the surge, or did
+something change? This incident stays **open** into Challenge 3 — here you detect and
+investigate, you do not fix.
 
 **Mission:** Confirm the check-in slowdown from live signals and form a
 hypothesis for the likely cause, backed by at least two independent signals,
 without changing anything in production.
-
-**Why this matters**
-
-<div class="grid cards why-cards" markdown>
-
-- :material-magnify-scan: **Confirm the symptom**: tell a real regression apart from load
-- :material-chart-line: **Correlate signals**: latency against CPU, replicas and request load
-- :material-shield-check-outline: **Zero production risk**: a rigorous read-only investigation
-- :material-lightbulb-on-outline: **Defensible hypothesis**: the evidence that speeds the approved fix
-
-</div>
 
 !!! example "Start this challenge"
 
@@ -56,7 +44,7 @@ The agent's first answer will be broader than you need. Push back on it, and
 notice which follow-up finally moves it forward: that is the skill this challenge
 is really teaching.
 
-!!! tip "Optional: feed the agent a HAR trace or screenshot"
+??? tip "Optional: feed the agent a HAR trace or screenshot"
     If a partner reports the failure from their side, capture a **HAR** (HTTP
     Archive) trace (browser DevTools → Network → *Save all as HAR*) or a screenshot
     of the failing call and **upload it in the agent chat**. The agent parses HAR and
@@ -76,44 +64,35 @@ is really teaching.
     ./scripts/check-challenge.ps1 2
     ```
 
-### Hints
+??? tip "Hints"
 
-<details markdown="1"><summary>Hint: confirm and correlate</summary>
+    **Confirm and correlate.** Start from the delta against your baseline. Line up
+    request duration with CPU, replicas and request load over the same window.
 
-Start from the delta against your baseline. Line up request duration with CPU,
-replicas and request load over the same window.
-</details>
+    **Capacity, or something else?** A service starved of CPU is *busy*. This one
+    isn't. CPU is low, no pod has restarted, and every request still succeeds. It is
+    **waiting** on something. Work out what `booking` talks to besides its database,
+    and how long each of those calls is taking. Then compare the live workload against
+    what the repository's manifest declares; the gap between them is the finding.
 
-<details markdown="1"><summary>Hint: capacity, or something else?</summary>
+    You're done when you can describe the symptom precisely and defend a hypothesis,
+    not when it's fixed.
 
-A service starved of CPU is *busy*. This one isn't. CPU is low, no pod has
-restarted, and every request still succeeds. It is **waiting** on something. Work
-out what `booking` talks to besides its database, and how long each of those calls
-is taking. Then compare the live workload against what the repository's manifest
-declares; the gap between them is the finding.
+    **How an experienced operator would have scoped it.** Still going in circles?
+    This is the prompt someone who has worked this failure class before would write:
 
-You're done when you can describe the symptom precisely and defend a hypothesis,
-not when it's fixed.
-</details>
+    > Analyze the check-in / booking path read-only. Correlate `booking` request
+    > duration with CPU, replica count, dependency call durations and request load
+    > over the last 30 minutes, and check recent deployments and rollout history for
+    > changes in the same window. Compare the live workload against what the
+    > repository's manifest declares. Give me the most likely cause with supporting
+    > evidence, and change nothing.
 
-<details markdown="1"><summary>Hint: how an experienced operator would have scoped it</summary>
+    Read it before you paste it. Every clause is a decision: which window, which
+    signals, and the one that does most of the work here, comparing what is *running*
+    against what the repository *declares*.
 
-Still going in circles? This is the prompt someone who has worked this failure
-class before would write:
-
-> Analyze the check-in / booking path read-only. Correlate `booking` request
-> duration with CPU, replica count, dependency call durations and request load
-> over the last 30 minutes, and check recent deployments and rollout history for
-> changes in the same window. Compare the live workload against what the
-> repository's manifest declares. Give me the most likely cause with supporting
-> evidence, and change nothing.
-
-Read it before you paste it. Every clause is a decision: which window, which
-signals, and the one that does most of the work here, comparing what is *running*
-against what the repository *declares*.
-</details>
-
-!!! question "Stuck? Step-by-step for each task"
+??? question "Stuck? Step-by-step for each task"
     Give each task a genuine attempt first and skim the hints above. When you want
     the exact clicks, open the matching task below.
 

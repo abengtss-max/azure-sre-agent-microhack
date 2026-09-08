@@ -1,31 +1,18 @@
 # Challenge 5 · Engineer the Agent: Specialist Subagent and Reusable Skill
 
 !!! abstract "Challenge 05 of 08 · Act III: Agent Engineering"
-    **Run mode:** Review · **Focus:** builder, no incident to fix
+    **Run mode:** Review · **Focus:** builder, no incident to fix · **Time:** ~45 min
 
     **Stage:** Foundation → Operations → **Engineering** → Autonomous → Major Incident
 
-**Situation.** The platform is stable, which is the right time to invest in tooling. You've
-repeated the same Kubernetes triage (pod status, events, rollout history, dependency
-health) and the same crew query-path recovery across several incidents. Both
-investigation *and* recovery are perfect candidates to make reusable.
+**Situation.** The platform is stable, which is the right time to invest in tooling.
+You've repeated the same Kubernetes triage and the same crew query-path recovery
+across several incidents. Both are perfect candidates to make reusable.
 
 **Mission.** Build a custom AKS-focused specialist subagent, **scope it to the tools it
 actually needs** rather than letting it inherit everything, use it for a scoped
 investigation, then encode the crew query-path recovery as a reusable skill with its
 guardrails intact.
-
-**Why this matters**
-
-<div class="grid cards why-cards" markdown>
-
-- :material-robot-outline: **Specialist subagent**: scoped AKS triage on demand
-- :material-tune-variant: **Scoped, not inherited**: 8 tools instead of 46, and read-only *enforced*
-- :material-cog-sync-outline: **Reusable skill**: encode the sanctioned recovery once
-- :material-shield-check-outline: **Guardrails baked in**: fix the saturated layer, never delete the database
-- :material-rocket-launch-outline: **Faster next time**: handle recurrences without re-deriving steps
-
-</div>
 
 !!! example "Start this challenge"
 
@@ -41,7 +28,7 @@ guardrails intact.
 2. **Encode the skill.** Capture the crew query-path recovery from Challenge 4 as a reusable skill, guardrails intact, and confirm it loads.
 3. **Know when to use which.** Decide whether the new skill belongs to the specialist or the main agent, act on that decision, and be able to say when you'd reach for the subagent (delegate to it to investigate) versus the skill (a procedure the agent can draw on).
 
-!!! tip "You don't have to type either of these from scratch"
+??? tip "You don't have to type either of these from scratch"
     Both finished definitions ship in your **lab clone** — the repository you cloned
     to run this hack, the one holding `knowledge/` and `scripts/`. Not the
     application repo.
@@ -71,7 +58,7 @@ guardrails intact.
     assessment with likely causes and the evidence behind them. Tell me
     explicitly which agent produced the answer.
 
-!!! warning "Ask for the subagent by name, or you won't get it"
+??? warning "Ask for the subagent by name, or you won't get it"
     Wording like *"act as my AKS reliability specialist"* does **not** invoke the
     subagent. The main agent simply adopts the persona and does the work itself,
     and the answer looks convincing enough that you'd never notice.
@@ -99,32 +86,28 @@ guardrails intact.
     ./scripts/check-challenge.ps1 5
     ```
 
-### Hints
+??? tip "Hints"
 
-<details markdown="1"><summary>Hint: scope the specialist</summary>
+    **Scope the specialist.** Decide the specialist's remit in one sentence before you
+    build it; narrow beats broad. Then make that remit real: a subagent that inherits
+    every tool the main agent has is a persona in a costume, and its "read-only"
+    constraint is a polite request.
 
-Decide the specialist's remit in one sentence before you build it; narrow beats
-broad. Then make that remit real: a subagent that inherits every tool the main agent
-has is a persona in a costume, and its "read-only" constraint is a polite request.
+    Work out its tool list from evidence, not taste. Look at what an AKS investigation
+    actually used in Challenges 2 to 4, and give it exactly that. Judge the result by
+    whether its output would speed up a real AKS incident, and by whether it is now
+    *incapable* of doing the things you never wanted it to do.
 
-Work out its tool list from evidence, not taste. Look at what an AKS investigation
-actually used in Challenges 2 to 4, and give it exactly that. Judge the result by
-whether its output would speed up a real AKS incident, and by whether it is now
-*incapable* of doing the things you never wanted it to do.
-</details>
+    **Encode the recovery.** For the skill, reuse the exact steps from Challenge 4 as
+    the backbone and bake in the guardrails (diagnose which layer is saturated, repair
+    the query path, never delete or restart the database). Be careful not to encode
+    "scale it" as the answer — Challenge 4 is precisely the case where scaling cannot
+    work.
 
-<details markdown="1"><summary>Hint: encode the recovery</summary>
+    Skills encode a procedure the agent can draw on; subagents are delegated to and
+    investigate. You'll want both in the final incident.
 
-For the skill, reuse the exact steps from Challenge 4 as the backbone and bake in
-the guardrails (diagnose which layer is saturated, repair the query path, never
-delete or restart the database). Be careful not to encode "scale it" as the answer,
-Challenge 4 is precisely the case where scaling cannot work.
-
-Skills encode a procedure the agent can draw on; subagents are delegated to and
-investigate. You'll want both in the final incident.
-</details>
-
-!!! question "Stuck? Step-by-step for each task"
+??? question "Stuck? Step-by-step for each task"
     Give each task a genuine attempt first, and skim the hints above. When you want
     the exact clicks, open the matching task below.
 

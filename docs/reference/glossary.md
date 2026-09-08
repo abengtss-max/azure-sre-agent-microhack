@@ -10,12 +10,11 @@ any underlined acronym to see its meaning in place.
 | **APIM / front door** | Azure API Management, the single public entry point that authenticates (subscription key) and routes all client traffic to the services. |
 | **HPA / autoscaler** | Horizontal Pod Autoscaler, the Kubernetes control loop that adds or removes pods (replicas) as load changes. |
 | **Replica** | One running copy (pod) of a service. More replicas share the load; the HPA adjusts the count. |
-| **Connection pool** | A fixed set of reusable database connections. When it is exhausted, new requests queue or fail even though the database itself is healthy. |
 | **Blast radius** | How much of the system an incident, or a fix, can affect. Good remediation keeps it as small as possible. |
 | **RBAC** | Role-Based Access Control, Azure's permission model. Roles (e.g. Reader) decide what an identity is allowed to do. |
 | **Managed identity** | An Azure identity for a workload (here, the agent) so it can authenticate to Azure without stored secrets. |
-| **AAU** | Agent Activity Unit, the consumption unit for SRE Agent usage. Managing AAUs keeps the agent cost-effective (Challenge 6). |
-| **OBO** | On-behalf-of. The agent performs an action using your approved credentials, making every action attributable and auditable. |
+| **AAU** | Azure Agent Unit, the consumption unit for SRE Agent usage. Managing AAUs keeps the agent cost-effective (Challenge 6). |
+| **OBO** | On-behalf-of: an action running under your credentials rather than the agent's. **Not available in this environment** — every action here runs as the agent's own managed identity, which is why scoping that identity matters. |
 | **Review mode** | Run mode where the agent proposes a plan and waits for explicit human approval before any write. The default. |
 | **Autonomous mode** | Run mode where the agent executes approved classes of action without pausing. Used only for well-understood, validated faults. |
 | **Skill** | A packaged, reusable runbook (a `SKILL.md`) the agent can draw on when a situation matches the skill's description. Name it explicitly if you want it used. |

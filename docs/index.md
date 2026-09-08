@@ -36,6 +36,13 @@ fixes to bounded autonomy before peak departure.
 
 New to the agent? Skim the optional primer **[Meet the SRE Agent](getting-started/sre-agent-fundamentals.md)** first and learn about permissions, run modes, skills and subagents in a couple of minutes.
 
+!!! info "What you need before you start"
+    An Azure subscription where you are **Owner** (or Contributor + User Access
+    Administrator), **PowerShell 7**, **Azure CLI**, **kubectl**, **Git** and the
+    **GitHub CLI**, plus a **GitHub personal access token** for Challenge 8.
+    [Set up the environment](getting-started/environment.md) walks through all of it
+    and provisions the platform with one command in about 20 minutes.
+
 ## The journey
 
 <div class="grid cards" markdown>

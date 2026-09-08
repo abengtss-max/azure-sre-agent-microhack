@@ -1,40 +1,21 @@
 # Challenge 1 · Onboard the Agent and Establish the Baseline
 
 !!! abstract "Challenge 01 of 08 · Act I: Foundation"
-    **Run mode:** Review · **Access:** scoped to one resource group
+    **Run mode:** Review · **Access:** scoped to one resource group · **Time:** ~45 min
 
     **Stage:** **Foundation** → Operations → Engineering → Autonomous → Major Incident
 
-**Situation:** You are **Sam Rivera**, and this is your first shift as a reliability
-engineer at Aetherion AirOps — a Tier 0 platform that runs flight operations, crew
-scheduling, check-in and baggage for a global airline. When it degrades, aircraft
-don't move on time.
-
-You've just taken over the Operations Center and every service tile is green. Beside
-you is **Aria**, the Azure SRE Agent — a new teammate on their first shift too, with
-no access to anything yet. Before it can help with real incidents, you need to know
-what *healthy* looks like, and connect the agent scoped to a single resource group in
-**Review** mode, so it proposes changes and waits for your approval.
-
-!!! info "New here?"
-    [Meet Aetherion](../getting-started/overview.md) introduces the airline, the
-    platform and the people you'll be working with. Two minutes, and the rest of
-    the day makes more sense.
+**Situation:** You are **Sam Rivera**, on your first shift as a reliability engineer
+at Aetherion AirOps. Every service tile is green. Beside you is **Aria**, the Azure
+SRE Agent — a new teammate with no access to anything yet.
 
 **Mission:** Connect the SRE Agent scoped to your resource group in Review mode,
 capture a validated operational baseline, and schedule a proactive daily health
 check.
 
-**Why this matters**
-
-<div class="grid cards why-cards" markdown>
-
-- :material-chart-box-outline: **Baseline**: Healthy-state reference every later incident is measured against
-- :material-flash: **Faster RCA**: Spot anomalies sooner against a known-good benchmark
-- :material-lock-outline: **Bounded from the start**: Scope the agent to one resource group; in **Review** mode it proposes changes and waits for approval
-- :material-shield-check-outline: **Proactive ops**: Catch drift before a symptom becomes an outage
-
-</div>
+*New here? [Meet Aetherion](../getting-started/overview.md) introduces the airline
+and the people you'll be working with — two minutes, and the rest of the day makes
+more sense.*
 
 !!! example "Start this challenge"
 
@@ -42,17 +23,10 @@ check.
     ./scripts/start-challenge.ps1 1   # sets the scene (Challenge 1 injects no fault)
     ```
 
-    For Challenge 1 the script only prints the scenario. No fault is injected, so
-    the board stays green.
+    No fault is injected, so the board stays green. If your Operations Center is
+    **not** all-green, reset first with `./scripts/reset-environment.ps1`.
 
-    If your Operations Center is **not** all-green (for example you ran a later
-    challenge on this environment), reset to a clean baseline first:
-
-    ```powershell
-    ./scripts/reset-environment.ps1
-    ```
-
-    !!! warning "Baseline on a clean board"
+    ??? warning "Baseline on a clean board"
         A baseline captured while the platform is degraded quietly breaks Challenges
         2 and 3, because every later comparison is measured against it. If the board
         was recently red, reset and let telemetry settle for a few minutes before you
@@ -87,33 +61,26 @@ check.
 
 !!! success "Verify your work"
 
-    The check confirms the platform is healthy, then asks you two yes/no questions
-    about the agent connection and your baseline. Answer them honestly, because they aren't
-    graded from the environment:
-
     ```powershell
     ./scripts/check-challenge.ps1 1
     ```
 
-### Hints
+    Two of the checks are yes/no questions about the agent connection and your
+    baseline — answer them honestly, they aren't graded from the environment.
 
-<details markdown="1"><summary>Hint: orientation & the agent</summary>
+??? tip "Hints"
 
-Load the Operations Center first and let it settle. Create the agent in the **same
-resource group** as the platform, keep it at Reader/Review, and ask it an open
-question about the resource group to confirm scope. A write request should produce
-an approval prompt, not an action.
-</details>
+    **Orientation & the agent.** Load the Operations Center first and let it settle.
+    Create the agent in the **same resource group** as the platform, keep it at
+    Reader/Review, and ask it an open question about the resource group to confirm
+    scope. A write request should produce an approval prompt, not an action.
 
-<details markdown="1"><summary>Hint: baseline & proactive</summary>
+    **Baseline & proactive.** Ask one specific question about namespace health rather
+    than browsing pod-by-pod, and cross-check replica counts and latency against the
+    tiles and Grafana. Keep the baseline somewhere you can find it again mid-incident,
+    and schedule the same read-only check so the agent watches for drift on its own.
 
-Ask one specific question about namespace health rather than browsing pod-by-pod,
-and cross-check replica counts and latency against the tiles and Grafana. Keep the
-baseline somewhere you can find it again mid-incident, and schedule the same
-read-only check so the agent watches for drift on its own.
-</details>
-
-!!! question "Stuck? Step-by-step for each task"
+??? question "Stuck? Step-by-step for each task"
     Give each task a genuine attempt first and skim the hints above. When you
     want the exact clicks, open the matching task below.
 

@@ -1,7 +1,7 @@
 # Challenge 8 · Boarding Resumes: Brief Airline Leadership
 
 !!! abstract "Challenge 08 of 08 · Act V: Major Incident"
-    **Run mode:** Review · **Access:** read-only summarization, plus governed writes back to your repo
+    **Run mode:** Review · **Access:** read-only summarization, plus governed writes back to your repo · **Time:** ~45 min (+20 for the stretch tasks)
 
     **Stage:** Foundation → Operations → Engineering → Autonomous → **Major Incident**
 
@@ -14,19 +14,6 @@ briefing, an engineering RCA handover that cleanly separates symptom, root cause
 contributing factors, mitigation, permanent fix, recovery evidence and remaining
 risk, and a **durable record published back into the repository** so the next
 incident starts from what you learned in this one.
-
-**Why this matters**
-
-<div class="grid cards why-cards" markdown>
-
-- :material-file-document-outline: **Two audiences**: a leadership briefing and an engineering RCA
-- :material-podium: **Impact-first**: what happened and what it cost, for executives
-- :material-clipboard-text-clock-outline: **Precise handover**: actions, verification and open risks for the next on-call
-- :material-file-chart-outline: **Boardroom-ready**: an auto-generated PDF with a timeline chart
-- :material-connection: **Extend with MCP**: connect a tool server and manage the tool budget
-- :material-source-pull: **Close the loop**: the agent opens a PR against the repo it reads from
-
-</div>
 
 !!! example "Start this challenge"
 
@@ -44,6 +31,9 @@ incident starts from what you learned in this one.
 4. **Generate the executive PDF.** Have the agent render the briefing (with a timeline chart) via its Python sandbox.
 5. **Publish the RCA back to the repo.** Add the GitHub Connector and have the agent file the RCA as an issue on your copy of the application repo.
 6. **Connect an MCP server and open the PR.** Add GitHub MCP, manage the tool budget, then have the agent branch, commit and raise a pull request that fixes the runbook that failed you.
+
+*Tasks 5 and 6 are **stretch**. They need the GitHub PAT you created during setup. If
+the day is running short, finish tasks 1–4 and treat these as take-home.*
 
 ![Challenge 8 storyboard: Sam and Elena brief airline leadership as boarding resumes](../assets/storyboard/img-challenge-8.webp){ .story-panel loading=lazy }
 
@@ -64,9 +54,8 @@ incident starts from what you learned in this one.
 - The platform is healthy at close.
 - The leadership briefing covers impact, root cause, recovery, cost/risk, and lessons learned; the engineering RCA handover captures actions, verification, remaining risk, and change evidence from rollout history and the Activity Log.
 - The agent produced a **downloadable PDF** of the leadership briefing (with a timeline chart) via its Python sandbox.
-- The agent **filed the RCA as an issue on your repo**, so the record survives the chat thread.
-- An **MCP server is connected**, you scoped its tools against the 80-tool budget, and the agent used those tools to **branch, commit and open a pull request** improving the runbook that failed during Challenge 7.
 - Symptom, root cause, contributing factors, immediate mitigation, and permanent corrective action are clearly separated, and `check-challenge.ps1 8` passes.
+- *Stretch:* the agent **filed the RCA as an issue on your repo**, and with an **MCP server connected** and scoped against the 80-tool budget, **branched, committed and opened a pull request** improving the runbook that failed during Challenge 7.
 
 !!! success "Verify your work"
 
@@ -77,24 +66,20 @@ incident starts from what you learned in this one.
     ./scripts/check-challenge.ps1 8
     ```
 
-### Hints
+??? tip "Hints"
 
-<details markdown="1"><summary>Hint: evidence, and two audiences</summary>
+    **Evidence, and two audiences.** Start from the evidence you preserved, not memory;
+    let the agent's action plans jog the timeline. Write two documents, not one blended
+    one: leadership wants impact and outcome; the next on-call wants exact actions,
+    root-cause evidence, and open risks.
 
-Start from the evidence you preserved, not memory; let the agent's action plans jog
-the timeline. Write two documents, not one blended one: leadership wants impact and
-outcome; the next on-call wants exact actions, root-cause evidence, and open risks.
-</details>
+    **Close the loop.** Feed the lessons learned back into the agent's knowledge /
+    memory so a recurrence is handled faster next time. Then get it out of the agent
+    entirely: a record that only lives in one agent's memory is still a single point of
+    failure. Task 5 puts it in the repository, where the whole team, and the next agent,
+    can find it.
 
-<details markdown="1"><summary>Hint: close the loop</summary>
-
-Feed the lessons learned back into the agent's knowledge / memory so a recurrence is
-handled faster next time. Then get it out of the agent entirely: a record that only
-lives in one agent's memory is still a single point of failure. Task 5 puts it in
-the repository, where the whole team, and the next agent, can find it.
-</details>
-
-!!! question "Stuck? Step-by-step for each task"
+??? question "Stuck? Step-by-step for each task"
     Give each task a genuine attempt first, and skim the hints above. When you want
     the exact clicks, open the matching task below.
 

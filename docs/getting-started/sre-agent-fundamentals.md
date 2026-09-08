@@ -39,10 +39,10 @@ that matter all day. You start read-only and earn autonomy.
 | **Permissions** (Azure RBAC) | Reader → narrow scoped write | What the agent's identity is *allowed* to do |
 | **Run mode** | Review · Autonomous | *How* it acts: propose-and-wait vs act within guardrails |
 
-Everything else, including on-behalf-of approval, skills vs subagents, the knowledge base,
-and the agent's own telemetry resources, is in
-[Appendix A: Azure SRE Agent fundamentals](#appendix-a).
-Read it once when you have a spare minute; you do not need it all before you start.
+Everything else, including skills vs subagents, the knowledge base, and the agent's
+own telemetry resources, is in [The rest of the picture](#the-rest-of-the-picture)
+below. Read it once when you have a spare minute; you do not need it all before you
+start.
 
 Documentation you will return to all day:
 [Overview](https://learn.microsoft.com/en-us/azure/sre-agent/overview) ·
@@ -51,21 +51,16 @@ Documentation you will return to all day:
 ---
 
 
-## Appendix A: Azure SRE Agent fundamentals { #appendix-a }
+## The rest of the picture
 
-Read this once when convenient. The two controls from *Azure SRE Agent in one
-minute* are the core; everything below rounds out the picture.
+Read this once when convenient. The two dials above are the core; everything here
+rounds out the picture.
 
-**Two independent controls.**
-
-1. **Permissions (Azure RBAC):** what the agent's identity is *allowed* to do (for
-   example Reader vs a narrower write role). Approved writes run as the **agent's**
-   identity, not yours, so the Activity Log attributes them to the agent.
-2. **Run mode:** *how* it acts. **Review** (proposes, waits for approval) vs
-   **Autonomous** (acts within its permissions and guardrails).
-
-**Other essentials.**
-
+- Approved writes run as the **agent's** identity, not yours, so the Activity Log
+  attributes them to the agent.
+- **On-behalf-of (OBO)**, where an action runs under your credentials, is **not
+  available in this environment**. That is precisely why scoping the agent's own
+  identity matters.
 - **Subagents are invoked explicitly**, in natural language, by naming the one you
   want (*"delegate this to your `aks-triage` subagent"*). There is no slash-command
   syntax, and asking the agent to *act as* a specialist does not invoke one, it just

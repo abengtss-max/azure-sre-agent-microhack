@@ -3,7 +3,16 @@
 This is the only setup step. One command provisions the entire Aetherion AirOps
 platform on Azure, then hands you straight to Challenge 1.
 
+!!! warning "This environment costs money until you delete it"
+    You are provisioning a real, running estate: AKS, API Management, PostgreSQL,
+    Managed Grafana and continuous load. It bills for as long as it exists.
+    **Run `./scripts/99-teardown.ps1` when you finish** — that is the single
+    biggest cost saver, and re-provisioning later takes one command.
+
 ## 1. Install the required tools (Windows)
+
+Setup is written for **Windows**. The scripts are PowerShell 7, so macOS and Linux
+need `pwsh` installed and the `winget` step replaced with your own package manager.
 
 | Tool | Minimum version | Notes |
 |------|-----------------|-------|
