@@ -22,7 +22,7 @@ hands-on, then grounding and extending it, and finally trusting it to recover a
 live microservices estate on its own within guardrails, moving from human-approved
 fixes to bounded autonomy before peak departure.
 
-<p class="aet-meta">Self-paced · 5 acts · 8 challenges · ~4–5 hours</p>
+<p class="aet-meta">Self-paced · 5 acts · 8 challenges · ~6–7 hours plus setup</p>
 
 [Start here](getting-started/environment.md){ .md-button .md-button--primary }
 </div>
